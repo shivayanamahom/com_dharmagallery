@@ -1,0 +1,49 @@
+.dg-tabs {
+  gap: 0.5rem;
+}
+
+.dg-tabs .dg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--dharma-primary-rgb, 75, 61, 167), 0.2);
+  background: #fff;
+  color: var(--dharma-ink, #102246);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dg-tabs .dg-tab:hover {
+  border-color: var(--dharma-primary, #4b3da7);
+  color: var(--dharma-primary, #4b3da7);
+  transform: translateY(-1px);
+}
+
+.dg-tabs .dg-tab.active {
+  background: var(--dharma-primary, #4b3da7);
+  border-color: var(--dharma-primary, #4b3da7);
+  color: #fff;
+}
+
+.dg-tabs .dg-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(var(--dharma-primary-rgb, 75, 61, 167), 0.1);
+  color: inherit;
+}
+
+.dg-tabs .dg-tab.active .dg-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}

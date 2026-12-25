@@ -25,4 +25,21 @@ class AlbumsModel extends ListModel
   return $q;
  }
  public function getAlbum(int $id): ?object { $m=$this->getMVCFactory()->createModel('Album','Site',['ignore_request'=>true]); return $m->getAlbum($id); }
+ public function getTabItems(array $albumIds): array {
+  $ids = array_values(array_unique(array_filter(array_map('intval', $albumIds), static fn (int $v): bool => $v > 0)));
+  if (!$ids) {
+   return [];
+  }
+  $db = $this->getDatabase();
+  $q = $db->getQuery(true)
+   ->select('p.*')
+   ->from('#__dharmagallery_photos AS p')
+   ->where('p.album_id IN (' . implode(',', $ids) . ')')
+   ->where('p.published = 1')
+   ->where('p.access IN (' . GalleryHelper::levels() . ')')
+   ->order('FIELD(p.album_id, ' . implode(',', $ids) . ') ASC')
+   ->order('p.ordering ASC')
+   ->order('p.id ASC');
+  return $db->setQuery($q)->loadObjectList() ?: [];
+ }
 }
