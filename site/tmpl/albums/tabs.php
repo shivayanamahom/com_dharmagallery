@@ -28,15 +28,15 @@ $totalCount = count($this->tabItems);
     <?php if (!$this->items || !$this->tabItems) : ?>
         <p><?php echo Text::_('COM_DHARMAGALLERY_EMPTY'); ?></p>
     <?php else : ?>
-        <div class="dg-tabs nav nav-pills flex-wrap gap-2 mb-4" role="tablist" data-dg-tabs>
+        <div class="dg-tabs d-flex flex-wrap gap-2 mb-4" role="tablist" data-dg-tabs>
             <button
                 type="button"
-                class="nav-link dg-tab active"
+                class="dg-tab active"
                 role="tab"
                 aria-selected="true"
                 data-dg-tab="all"
             >
-                <?php echo Text::_('COM_DHARMAGALLERY_ALL'); ?>
+                <?php echo Text::_('JALL'); ?>
                 <span class="dg-tab-count"><?php echo $totalCount; ?></span>
             </button>
             <?php foreach ($this->items as $album) :
@@ -48,7 +48,7 @@ $totalCount = count($this->tabItems);
             ?>
                 <button
                     type="button"
-                    class="nav-link dg-tab"
+                    class="dg-tab"
                     role="tab"
                     aria-selected="false"
                     data-dg-tab="<?php echo $aid; ?>"

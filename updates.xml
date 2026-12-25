@@ -8,7 +8,7 @@
   <version>2.2.0</version>
   <infourl title="Dharma Gallery 2.2.0">https://github.com/shivayanamahom/com_dharmagallery/releases/tag/v2.2.0</infourl>
   <downloads><downloadurl type="full" format="zip">https://github.com/shivayanamahom/com_dharmagallery/releases/download/v2.2.0/com_dharmagallery-2.2.0.zip</downloadurl></downloads>
-  <sha256>0da103f708423e5a4fed5b102cd4d30bc865d453f0b570b2b5a3900dd3713f08</sha256>
+  <sha256>b86b509a4e5a06072371f3e29dfe1807d0b9547b5a05a3fae9df44ab2166dfc7</sha256>
   <maintainer>Dharma Design</maintainer>
   <maintainerurl>https://github.com/shivayanamahom</maintainerurl>
   <targetplatform name="joomla" version="6\..*" />
