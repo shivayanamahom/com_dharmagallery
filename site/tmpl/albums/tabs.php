@@ -59,7 +59,7 @@ $totalCount = count($this->tabItems);
             <?php endforeach; ?>
         </div>
 
-        <div class="row <?php echo $colClass; ?> g-4" data-dg-tab-grid>
+        <div class="dg-items row <?php echo $colClass; ?> g-4" data-dg-tab-grid>
             <?php foreach ($this->tabItems as $item) :
                 $layout = ($item->type ?? 'image') === 'image' ? 'image' : 'file';
                 $p      = array_merge($this->params, ['album_id' => (int) ($this->parent->id ?? 0)]);

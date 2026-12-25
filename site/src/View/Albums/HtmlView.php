@@ -43,7 +43,9 @@ class HtmlView extends BaseHtmlView
   $title=$sameMenu?trim((string)$menuParams->get('page_title','')):''; $this->getDocument()->setTitle($title!==''?$title:$this->pageHeading);
   $assetItems=$this->albumsLayout==='tabs' ? $this->tabItems : $this->items;
   $hasImages=count(array_filter($assetItems, static fn ($i): bool => ($i->type??'')==='image'))>0;
-  H::assets($this->getDocument(), $hasImages && (bool)($this->params['lightbox'] ?? true), H::viewer($this->params, $this->getDocument()));
+  $viewer=H::viewer($this->params, $this->getDocument());
+  $this->params['viewer']=$viewer;
+  H::assets($this->getDocument(), $hasImages && (bool)($this->params['lightbox'] ?? true), $viewer);
   if ($this->albumsLayout === 'tabs') {
    $wa=$this->getDocument()->getWebAssetManager();
    $wa->getRegistry()->addExtensionRegistryFile('com_dharmagallery');

@@ -18,6 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
       items.forEach((el) => {
         const visible = target === 'all' || el.dataset.dgAlbum === target;
         el.classList.toggle('d-none', !visible);
+        el.querySelectorAll('[data-dg-fancybox]').forEach((link) => {
+          if (!link.dataset.dgGroup && link.getAttribute('data-fancybox')) {
+            link.dataset.dgGroup = link.getAttribute('data-fancybox');
+          }
+          if (link.dataset.dgGroup) {
+            if (visible) {
+              link.setAttribute('data-fancybox', link.dataset.dgGroup);
+            } else {
+              link.removeAttribute('data-fancybox');
+            }
+          }
+        });
       });
     };
 
